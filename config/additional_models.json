@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "models": [
+    {
+      "repo_id": "openai/gpt-oss-120b",
+      "revision": "main",
+      "category": "mid-tier",
+      "priority": 20,
+      "enabled": true
+    },
+    {
+      "repo_id": "meta-llama/Llama-3.3-70B-Instruct",
+      "revision": "main",
+      "category": "mid-tier",
+      "priority": 21,
+      "enabled": true
+    },
+    {
+      "repo_id": "Qwen/Qwen4-35B-A3B",
+      "revision": "main",
+      "category": "mid-tier",
+      "priority": 22,
+      "enabled": true
+    },
+    {
+      "repo_id": "google/gemma-4-31B-it",
+      "revision": "main",
+      "category": "mid-tier",
+      "priority": 23,
+      "enabled": true
+    },
+    {
+      "repo_id": "Qwen/Qwen3.8-27B",
+      "revision": "main",
+      "category": "mid-tier",
+      "priority": 24,
+      "enabled": true
+    },
+    {
+      "repo_id": "thinkingmachines/Inkling-2-Mini",
+      "revision": "main",
+      "category": "mid-tier",
+      "priority": 25,
+      "enabled": true
+    },
+    {
+      "repo_id": "openai/gpt-oss-20b",
+      "revision": "main",
+      "category": "mid-tier",
+      "priority": 26,
+      "enabled": true
+    },
+    {
+      "repo_id": "HuggingFaceTB/SmolLM3-3B-Base",
+      "revision": "main",
+      "category": "mid-tier",
+      "priority": 27,
+      "enabled": true
+    },
+    {
+      "repo_id": "moonshotai/Kimi-K2.7-Code",
+      "revision": "main",
+      "category": "specialized",
+      "priority": 30,
+      "enabled": true
+    },
+    {
+      "repo_id": "moonshotai/Kimi-Linear-48B-A3B-Instruct",
+      "revision": "main",
+      "category": "specialized",
+      "priority": 31,
+      "enabled": true
+    },
+    {
+      "repo_id": "Qwen/Qwen3-Embedding-8B",
+      "revision": "main",
+      "category": "specialized",
+      "priority": 32,
+      "enabled": true
+    },
+    {
+      "repo_id": "Qwen/Qwen3-Reranker-8B",
+      "revision": "main",
+      "category": "specialized",
+      "priority": 33,
+      "enabled": true
+    },
+    {
+      "repo_id": "BAAI/bge-m3",
+      "revision": "main",
+      "category": "specialized",
+      "priority": 34,
+      "enabled": true
+    },
+    {
+      "repo_id": "openai/whisper-large-v3",
+      "revision": "main",
+      "category": "specialized",
+      "priority": 35,
+      "enabled": true
+    },
+    {
+      "repo_id": "answerdotai/ModernBERT-large",
+      "revision": "main",
+      "category": "specialized",
+      "priority": 36,
+      "enabled": true
+    },
+    {
+      "repo_id": "microsoft/deberta-v3-large",
+      "revision": "main",
+      "category": "specialized",
+      "priority": 37,
+      "enabled": true
+    }
+  ]
+}

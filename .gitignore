@@ -1,0 +1,23 @@
+# Python environment
+.venv/
+
+# Python generated files
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Credentials
+.env
+.env.*
+!.env.example
+
+# Generated application state
+state/
+
+# Backup files
+*.bak
+*.tmp
+
+# Editor files
+*.swp
+*.swo

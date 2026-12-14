@@ -1,0 +1,194 @@
+{
+  "schema_version": 1,
+  "models": [
+    {
+      "repo_id": "Qwen/Qwen2.5-0.5B",
+      "revision": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+      "category": "validation",
+      "priority": 0,
+      "enabled": true
+    },
+    {
+      "repo_id": "deepseek-ai/DeepSeek-V4-Pro-0813",
+      "revision": "72e1d3230f6c080a530b0a1d46f8eb4602340597",
+      "category": "frontier",
+      "priority": 10,
+      "enabled": true
+    },
+    {
+      "repo_id": "Qwen/Qwen3.8-2.4T-A95B",
+      "revision": "4f885e51d6bbfee5866446d56d3f96f336c39723",
+      "category": "frontier",
+      "priority": 11,
+      "enabled": true
+    },
+    {
+      "repo_id": "moonshotai/Kimi-K3.1-Pro",
+      "revision": "80aff651e9b2d2f5b9f70f92a0a7a77054418e16",
+      "category": "frontier",
+      "priority": 12,
+      "enabled": true
+    },
+    {
+      "repo_id": "zai-org/GLM-5.3",
+      "revision": "ba32f8c19c8738e2c57c71798c601d477a7bf844",
+      "category": "frontier",
+      "priority": 13,
+      "enabled": true
+    },
+    {
+      "repo_id": "tencent/Hy4",
+      "revision": "d5189e504c89ca3bcf58a2d1b58e5a9f2ecdbe3d",
+      "category": "frontier",
+      "priority": 14,
+      "enabled": true
+    },
+    {
+      "repo_id": "mistralai/Mistral-Large-4-1T-A52B",
+      "revision": "6c0166e17ab8a3d504ff1553804abec9fb0993dc",
+      "category": "frontier",
+      "priority": 15,
+      "enabled": true
+    },
+    {
+      "repo_id": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "revision": "08c8657f02291e11b6f6b63e0e16014f8e748518",
+      "category": "frontier",
+      "priority": 16,
+      "enabled": true
+    },
+    {
+      "repo_id": "thinkingmachines/Inkling-2-Small",
+      "revision": "885d78bfca61a7e9a498e33cfa7ad35850533b8c",
+      "category": "frontier",
+      "priority": 17,
+      "enabled": true
+    },
+    {
+      "repo_id": "Amazon-FMR/Ergo",
+      "revision": "6c3135eb42c8ef2ae46eb693e1a503f57432ff26",
+      "category": "frontier",
+      "priority": 18,
+      "enabled": true
+    },
+    {
+      "repo_id": "meta-models/Muse-Spark-Open-816B-A42B",
+      "revision": "a604fa753b672b5dca3304d8648cf756120e29db",
+      "category": "frontier",
+      "priority": 19,
+      "enabled": true
+    },
+    {
+      "repo_id": "openai/gpt-oss-120b",
+      "revision": "b5c939de8f754692c1647ca79fbf85e8c1e70f8a",
+      "category": "mid-tier",
+      "priority": 20,
+      "enabled": true
+    },
+    {
+      "repo_id": "meta-llama/Llama-3.3-70B-Instruct",
+      "revision": "6f6073b423013f6a7d4d9f39144961bfbfbc386b",
+      "category": "mid-tier",
+      "priority": 21,
+      "enabled": true
+    },
+    {
+      "repo_id": "Qwen/Qwen4-35B-A3B",
+      "revision": "c93e56b88723044caa5fb44d752795e41f7a0cc8",
+      "category": "mid-tier",
+      "priority": 22,
+      "enabled": true
+    },
+    {
+      "repo_id": "google/gemma-4-31B-it",
+      "revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+      "category": "mid-tier",
+      "priority": 23,
+      "enabled": true
+    },
+    {
+      "repo_id": "Qwen/Qwen3.8-27B",
+      "revision": "37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+      "category": "mid-tier",
+      "priority": 24,
+      "enabled": true
+    },
+    {
+      "repo_id": "thinkingmachines/Inkling-2-Mini",
+      "revision": "5703cc202c340ac1bfcaa761345d5fd4cfc1d21c",
+      "category": "mid-tier",
+      "priority": 25,
+      "enabled": true
+    },
+    {
+      "repo_id": "openai/gpt-oss-20b",
+      "revision": "6cee5e81ee83917806bbde320786a8fb61efebee",
+      "category": "mid-tier",
+      "priority": 26,
+      "enabled": true
+    },
+    {
+      "repo_id": "HuggingFaceTB/SmolLM3-3B-Base",
+      "revision": "d78a42f79198603e614095753484a04c10c2b940",
+      "category": "mid-tier",
+      "priority": 27,
+      "enabled": true
+    },
+    {
+      "repo_id": "moonshotai/Kimi-K2.7-Code",
+      "revision": "74797c9c62378b951a1f6fcf5c4631024e9b8bef",
+      "category": "specialized",
+      "priority": 30,
+      "enabled": true
+    },
+    {
+      "repo_id": "moonshotai/Kimi-Linear-48B-A3B-Instruct",
+      "revision": "e1df551a447157d4658b573f9a695d57658590e9",
+      "category": "specialized",
+      "priority": 31,
+      "enabled": true
+    },
+    {
+      "repo_id": "Qwen/Qwen3-Embedding-8B",
+      "revision": "1d8ad4ca9b3dd8059ad90a75d4983776a23d44af",
+      "category": "specialized",
+      "priority": 32,
+      "enabled": true
+    },
+    {
+      "repo_id": "Qwen/Qwen3-Reranker-8B",
+      "revision": "77d193c791ed757ca307ee72715aa132723da912",
+      "category": "specialized",
+      "priority": 33,
+      "enabled": true
+    },
+    {
+      "repo_id": "BAAI/bge-m3",
+      "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+      "category": "specialized",
+      "priority": 34,
+      "enabled": true
+    },
+    {
+      "repo_id": "openai/whisper-large-v3",
+      "revision": "06f233fe06e710322aca913c1bc4249a0d71fce1",
+      "category": "specialized",
+      "priority": 35,
+      "enabled": true
+    },
+    {
+      "repo_id": "answerdotai/ModernBERT-large",
+      "revision": "45bb4654a4d5aaff24dd11d4781fa46d39bf8c13",
+      "category": "specialized",
+      "priority": 36,
+      "enabled": true
+    },
+    {
+      "repo_id": "microsoft/deberta-v3-large",
+      "revision": "64a8c8eab3e352a784c658aef62be1662607476f",
+      "category": "specialized",
+      "priority": 37,
+      "enabled": true
+    }
+  ]
+}

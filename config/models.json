@@ -1,0 +1,194 @@
+{
+  "schema_version": 1,
+  "models": [
+    {
+      "repo_id": "Qwen/Qwen2.5-0.5B",
+      "revision": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+      "category": "validation",
+      "priority": 0,
+      "enabled": true
+    },
+    {
+      "repo_id": "deepseek-ai/DeepSeek-V4-Pro-0813",
+      "revision": "72e1d3230f6c080a530b0a1d46f8eb4602340597",
+      "category": "frontier",
+      "priority": 10,
+      "enabled": true
+    },
+    {
+      "repo_id": "Qwen/Qwen3.8-2.4T-A95B",
+      "revision": "4f885e51d6bbfee5866446d56d3f96f336c39723",
+      "category": "frontier",
+      "priority": 11,
+      "enabled": true
+    },
+    {
+      "repo_id": "moonshotai/Kimi-K3.1-Pro",
+      "revision": "80aff651e9b2d2f5b9f70f92a0a7a77054418e16",
+      "category": "frontier",
+      "priority": 12,
+      "enabled": true
+    },
+    {
+      "repo_id": "zai-org/GLM-5.3",
+      "revision": "ba32f8c19c8738e2c57c71798c601d477a7bf844",
+      "category": "frontier",
+      "priority": 13,
+      "enabled": true
+    },
+    {
+      "repo_id": "tencent/Hy4",
+      "revision": "d5189e504c89ca3bcf58a2d1b58e5a9f2ecdbe3d",
+      "category": "frontier",
+      "priority": 14,
+      "enabled": true
+    },
+    {
+      "repo_id": "mistralai/Mistral-Large-4-1T-A52B",
+      "revision": "6c0166e17ab8a3d504ff1553804abec9fb0993dc",
+      "category": "frontier",
+      "priority": 15,
+      "enabled": true
+    },
+    {
+      "repo_id": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "revision": "08c8657f02291e11b6f6b63e0e16014f8e748518",
+      "category": "frontier",
+      "priority": 16,
+      "enabled": true
+    },
+    {
+      "repo_id": "thinkingmachines/Inkling-2-Small",
+      "revision": "885d78bfca61a7e9a498e33cfa7ad35850533b8c",
+      "category": "frontier",
+      "priority": 17,
+      "enabled": true
+    },
+    {
+      "repo_id": "Amazon-FMR/Ergo",
+      "revision": "6c3135eb42c8ef2ae46eb693e1a503f57432ff26",
+      "category": "frontier",
+      "priority": 18,
+      "enabled": true
+    },
+    {
+      "repo_id": "meta-models/Muse-Spark-Open-816B-A42B",
+      "revision": "a604fa753b672b5dca3304d8648cf756120e29db",
+      "category": "frontier",
+      "priority": 19,
+      "enabled": true
+    },
+    {
+      "repo_id": "openai/gpt-oss-120b",
+      "revision": "main",
+      "category": "mid-tier",
+      "priority": 20,
+      "enabled": true
+    },
+    {
+      "repo_id": "meta-llama/Llama-3.3-70B-Instruct",
+      "revision": "main",
+      "category": "mid-tier",
+      "priority": 21,
+      "enabled": true
+    },
+    {
+      "repo_id": "Qwen/Qwen4-35B-A3B",
+      "revision": "main",
+      "category": "mid-tier",
+      "priority": 22,
+      "enabled": true
+    },
+    {
+      "repo_id": "google/gemma-4-31B-it",
+      "revision": "main",
+      "category": "mid-tier",
+      "priority": 23,
+      "enabled": true
+    },
+    {
+      "repo_id": "Qwen/Qwen3.8-27B",
+      "revision": "main",
+      "category": "mid-tier",
+      "priority": 24,
+      "enabled": true
+    },
+    {
+      "repo_id": "thinkingmachines/Inkling-2-Mini",
+      "revision": "main",
+      "category": "mid-tier",
+      "priority": 25,
+      "enabled": true
+    },
+    {
+      "repo_id": "openai/gpt-oss-20b",
+      "revision": "main",
+      "category": "mid-tier",
+      "priority": 26,
+      "enabled": true
+    },
+    {
+      "repo_id": "HuggingFaceTB/SmolLM3-3B-Base",
+      "revision": "main",
+      "category": "mid-tier",
+      "priority": 27,
+      "enabled": true
+    },
+    {
+      "repo_id": "moonshotai/Kimi-K2.7-Code",
+      "revision": "main",
+      "category": "specialized",
+      "priority": 30,
+      "enabled": true
+    },
+    {
+      "repo_id": "moonshotai/Kimi-Linear-48B-A3B-Instruct",
+      "revision": "main",
+      "category": "specialized",
+      "priority": 31,
+      "enabled": true
+    },
+    {
+      "repo_id": "Qwen/Qwen3-Embedding-8B",
+      "revision": "main",
+      "category": "specialized",
+      "priority": 32,
+      "enabled": true
+    },
+    {
+      "repo_id": "Qwen/Qwen3-Reranker-8B",
+      "revision": "main",
+      "category": "specialized",
+      "priority": 33,
+      "enabled": true
+    },
+    {
+      "repo_id": "BAAI/bge-m3",
+      "revision": "main",
+      "category": "specialized",
+      "priority": 34,
+      "enabled": true
+    },
+    {
+      "repo_id": "openai/whisper-large-v3",
+      "revision": "main",
+      "category": "specialized",
+      "priority": 35,
+      "enabled": true
+    },
+    {
+      "repo_id": "answerdotai/ModernBERT-large",
+      "revision": "main",
+      "category": "specialized",
+      "priority": 36,
+      "enabled": true
+    },
+    {
+      "repo_id": "microsoft/deberta-v3-large",
+      "revision": "main",
+      "category": "specialized",
+      "priority": 37,
+      "enabled": true
+    }
+  ]
+}
