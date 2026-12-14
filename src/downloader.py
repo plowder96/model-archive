@@ -316,6 +316,8 @@ def download_file(
     model: dict,
     file: dict,
     destination: Path,
+    *,
+    force_download: bool = False,
 ) -> Path:
 
     filename = file["path"]
@@ -324,9 +326,10 @@ def download_file(
     validate_revision(model["revision"])
 
     logger.info(
-        "Downloading %s | %s",
+        "Downloading %s | %s | force=%s",
         model["repo_id"],
         filename,
+        force_download,
     )
 
     result = hf_hub_download(
@@ -335,20 +338,32 @@ def download_file(
         revision=model["revision"],
         repo_type="model",
         local_dir=destination,
+        force_download=force_download,
     )
 
     downloaded_path = Path(result)
-
     expected_path = destination / filename
 
     if downloaded_path.resolve() != expected_path.resolve():
         raise RuntimeError(
-            f"Unexpected download destination: {downloaded_path}"
+            f"Unexpected download destination: "
+            f"{downloaded_path}"
         )
 
-    if not downloaded_path.is_file():
+    if not downloaded_path.resolve().is_relative_to(
+        destination.resolve()
+    ):
         raise RuntimeError(
-            f"Downloaded file missing: {filename}"
+            "Download resolved outside repository"
+        )
+
+    if (
+        downloaded_path.is_symlink()
+        or not downloaded_path.is_file()
+    ):
+        raise RuntimeError(
+            f"Downloaded file missing or invalid: "
+            f"{filename}"
         )
 
     actual_size = downloaded_path.stat().st_size
