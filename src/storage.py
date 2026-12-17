@@ -113,6 +113,11 @@ def validate_production_config(
             "Production acquisition is disabled"
         )
 
+    validate_archive_uuid(config)
+
+
+def validate_archive_uuid(config: dict) -> None:
+
     uuid = config["archive"].get("uuid")
 
     if not isinstance(uuid, str):
@@ -193,6 +198,13 @@ def validate_archive_mount(
 ) -> Path:
 
     validate_production_config(config)
+    return inspect_archive_mount(config)
+
+
+def inspect_archive_mount(config: dict) -> Path:
+    """Read-only mount inspection, independent of the execution gate."""
+
+    validate_archive_uuid(config)
 
     archive = config["archive"]
 

@@ -483,6 +483,12 @@ def main():
     parser.add_argument("repo_id")
 
     parser.add_argument(
+        "--production",
+        action="store_true",
+        help="Inspect production paths and safety without downloading",
+    )
+
+    parser.add_argument(
         "--file",
         action="append",
         dest="filenames",
@@ -502,6 +508,9 @@ def main():
 
     args = parser.parse_args()
 
+    if args.production and (args.execute or args.status):
+        parser.error("Production execution/status is not implemented yet")
+
     models = load_locked_models()
 
     model = select_model(
@@ -515,6 +524,32 @@ def main():
         manifest,
         args.filenames,
     )
+
+    if args.production:
+        # G.4.2–G.4.3: production is strictly read-only until the
+        # supervised worker and state integration are implemented.
+        from src.production import inspect_preflight
+        from src.storage import load_storage_config, StorageSafetyError
+        from src.thermal import ThermalSafetyError
+
+        try:
+            report = inspect_preflight(
+                load_storage_config(), model, files
+            )
+        except (StorageSafetyError, ThermalSafetyError, OSError,
+                ValueError, KeyError, TypeError) as exc:
+            logger.error("PRODUCTION PREFLIGHT ERROR: %s", exc)
+            raise SystemExit(1) from exc
+
+        print_download_plan(
+            model, files, Path(report["paths"]["repository"])
+        )
+        print(json.dumps(report, indent=2))
+        if not report["batch_estimate_fits"]:
+            logger.error("Selected batch exceeds estimated available space")
+            raise SystemExit(1)
+        print("\nProduction inspection passed; no acquisition performed")
+        return
 
     destination = repository_directory(model)
 
