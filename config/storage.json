@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "production_enabled": false,
+  "archive": {
+    "mount_point": "/mnt/archive",
+    "filesystem": "btrfs",
+    "uuid": "23242d98-df46-42cb-af87-dd1d4c345502",
+    "reserve_ratio": 0.10,
+    "download_space_multiplier": 2,
+    "working_buffer_bytes": 10000000000
+  }
+}
