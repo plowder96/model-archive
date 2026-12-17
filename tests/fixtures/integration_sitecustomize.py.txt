@@ -1,0 +1,89 @@
+"""Copied into ONLY the isolated integration subprocess workspace."""
+
+import json
+import os
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+ARCHIVE = ROOT / "archive"
+UUID = "12345678-1234-1234-1234-123456789abc"
+
+# This shim must never run in the real project.
+assert (ROOT / ".integration-fixture").is_file()
+assert Path(os.environ["ARCHIVE_TEST_ROOT"]) == ROOT
+
+from src import storage, thermal, supervisor, production_runtime
+from src import production_acquisition, verification
+
+real_ismount = os.path.ismount
+real_hashes = verification.calculate_hashes
+real_supervise = supervisor.run_supervised
+
+
+def scenario():
+    return (ROOT / "scenario").read_text().strip()
+
+
+def marker():
+    return ROOT / "active-worker.json"
+
+
+def ismount(path):
+    if Path(path) == ARCHIVE:
+        return not (scenario() == "unmount" and marker().exists())
+    return real_ismount(path)
+
+
+def mount_info(path):
+    if Path(path) != ARCHIVE:
+        raise storage.StorageSafetyError("Integration mount outside fixture")
+    return {
+        "target": str(ARCHIVE), "source": "fixture-device",
+        "fstype": "btrfs", "uuid": (
+            "00000000-0000-0000-0000-000000000000"
+            if scenario() == "wrong-uuid" else UUID
+        ),
+        "options": "rw,noatime",
+    }
+
+
+def heartbeat(path):
+    mode = scenario()
+    if mode == "no-heartbeat":
+        raise thermal.ThermalSafetyError("Simulated missing heartbeat")
+    hot = mode in {"hot-download", "hot-verify", "hot-descendant"} and marker().exists()
+    return {
+        "schema_version": 1,
+        "model": thermal.EXPECTED_MODEL,
+        "serial": thermal.EXPECTED_SERIAL,
+        "monotonic_seconds": time.monotonic() - (200 if mode == "stale" else 0),
+        "temperature_c": 51 if hot else 37,
+        "measurement_valid": True,
+        "acquisition_blocked": False,
+        "status": "normal",
+    }
+
+
+def hashes(path, include_git_blob=False):
+    if scenario() == "hot-verify":
+        temporary = marker().with_suffix(".tmp")
+        temporary.write_text(json.dumps({"pid": os.getpid(), "operation": "verify"}))
+        temporary.replace(marker())
+        time.sleep(15)
+    return real_hashes(path, include_git_blob=include_git_blob)
+
+
+def fast_supervise(command, safety_check, *, env):
+    # Real process creation, group signalling and result handling;
+    # only shorten timing for deterministic tests.
+    return real_supervise(command, safety_check, interval=0.05, env=env)
+
+
+storage.os.path.ismount = ismount
+storage.read_mount_info = mount_info
+thermal.read_heartbeat = heartbeat
+verification.calculate_hashes = hashes
+production_runtime.run_supervised = fast_supervise
+production_acquisition.RETRY_BASE_SECONDS = 0.05
+supervisor.TERMINATION_GRACE = 2

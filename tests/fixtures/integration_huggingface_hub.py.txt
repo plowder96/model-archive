@@ -1,0 +1,70 @@
+"""Offline HF transfer double for an isolated integration subprocess."""
+
+import json
+import os
+import signal
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+ARCHIVE = ROOT / "archive"
+assert (ROOT / ".integration-fixture").is_file()
+assert Path(os.environ["ARCHIVE_TEST_ROOT"]) == ROOT
+
+
+def hf_hub_download(*, repo_id, filename, revision, repo_type, local_dir, force_download):
+    assert repo_id == "fixture/model" and revision == "a" * 40 and repo_type == "model"
+    directory = Path(local_dir)
+    assert directory == ARCHIVE / "models" / repo_id / revision
+    for name, path in {
+        "HF_HUB_CACHE": ARCHIVE / "cache/hub",
+        "HF_XET_CACHE": ARCHIVE / "cache/xet",
+        "HF_ASSETS_CACHE": ARCHIVE / "cache/assets",
+        "TMPDIR": ARCHIVE / "tmp",
+    }.items():
+        assert os.environ.get(name) == str(path)
+    mode = (ROOT / "scenario").read_text().strip()
+    events = ROOT / "events.jsonl"
+    prior = events.read_text().splitlines() if events.exists() else []
+    with events.open("a", encoding="utf-8") as log:
+        log.write(json.dumps({
+            "file": filename, "force": force_download, "pid": os.getpid(),
+        }) + "\n")
+    if mode == "transient" and not prior:
+        raise ConnectionError("Synthetic transient transfer error")
+    if mode == "permanent":
+        raise ValueError("Synthetic permanent transfer error")
+    path = directory / filename
+    path.parent.mkdir(parents=True, exist_ok=True)
+    content = (ROOT / "payloads" / filename).read_bytes()
+    if mode in {"hot-download", "unmount", "operator-stop", "parent-kill", "hot-descendant"}:
+        # Represent an interrupted final file, not HF's actual incomplete cache.
+        path.write_bytes(content[:3])
+        marker = {"pid": os.getpid(), "operation": "download"}
+        descendant = None
+        if mode == "hot-descendant":
+            descendant = subprocess.Popen([sys.executable, "-S", "-c", "import time; time.sleep(15)"])
+            marker["descendant_pid"] = descendant.pid
+
+            def reap_on_term(signum, frame):
+                # The supervisor signals the group, including this child.
+                # Reap it so neither leader nor child remains a zombie.
+                descendant.wait(timeout=1)
+                raise SystemExit(128 + signum)
+
+            signal.signal(signal.SIGTERM, reap_on_term)
+
+        temporary = ROOT / "active-worker.tmp"
+        temporary.write_text(json.dumps(marker))
+        temporary.replace(ROOT / "active-worker.json")
+        try:
+            time.sleep(15)
+        finally:
+            if descendant is not None:
+                if descendant.poll() is None:
+                    descendant.terminate()
+                descendant.wait(timeout=2)
+    path.write_bytes(content)
+    return str(path)
