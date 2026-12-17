@@ -485,7 +485,7 @@ def main():
     parser.add_argument(
         "--production",
         action="store_true",
-        help="Inspect production paths and safety without downloading",
+        help="Select production paths, state and safety guards",
     )
 
     parser.add_argument(
@@ -508,9 +508,6 @@ def main():
 
     args = parser.parse_args()
 
-    if args.production and (args.execute or args.status):
-        parser.error("Production execution/status is not implemented yet")
-
     models = load_locked_models()
 
     model = select_model(
@@ -526,19 +523,39 @@ def main():
     )
 
     if args.production:
-        # G.4.2–G.4.3: production is strictly read-only until the
-        # supervised worker and state integration are implemented.
         from src.production import inspect_preflight
+        from src.production_acquisition import (
+            cooperative_shutdown, execute_production, production_status,
+        )
+        from src.supervisor import SafetyShutdown
         from src.storage import load_storage_config, StorageSafetyError
         from src.thermal import ThermalSafetyError
 
         try:
-            report = inspect_preflight(
-                load_storage_config(), model, files
-            )
+            config = load_storage_config()
+            if args.status:
+                with exclusive_lock():
+                    summary = production_status(config, model)
+                if summary is None:
+                    print("No production acquisition database present")
+                else:
+                    print("Recorded production state (not a fresh integrity check)")
+                    print_status(summary)
+                return
+            if args.execute:
+                with cooperative_shutdown(), exclusive_lock():
+                    success, summary = execute_production(config, model, manifest, files)
+                print_status(summary)
+                if not success:
+                    raise SystemExit(1)
+                return
+            report = inspect_preflight(config, model, files)
+        except SafetyShutdown as exc:
+            logger.error("PRODUCTION SAFETY SHUTDOWN: %s", exc)
+            raise SystemExit(75) from exc
         except (StorageSafetyError, ThermalSafetyError, OSError,
-                ValueError, KeyError, TypeError) as exc:
-            logger.error("PRODUCTION PREFLIGHT ERROR: %s", exc)
+                ValueError, KeyError, TypeError, RuntimeError) as exc:
+            logger.error("PRODUCTION PREFLIGHT/EXECUTION ERROR: %s", exc)
             raise SystemExit(1) from exc
 
         print_download_plan(

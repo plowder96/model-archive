@@ -1,6 +1,6 @@
 """G.4.4: supervised single-file download and verification primitives.
 
-The acquisition CLI remains disabled for production execution until G.4.5.
+Uses a small private JSON request/result protocol with the worker.
 """
 
 import json
@@ -27,6 +27,30 @@ from src.thermal import validate_thermal
 
 CONTROL_ROOT = PROJECT_ROOT / "state"
 OPERATIONS = {"download", "verify"}
+ERROR_KINDS = {"transient", "integrity", "permanent", "safety"}
+
+
+class WorkerOperationError(WorkerError):
+    """A classified failure reported by a completed worker."""
+
+    def __init__(self, kind: str):
+        if kind not in ERROR_KINDS:
+            raise ValueError("Invalid worker error classification")
+        self.kind = kind
+        super().__init__(f"Worker reported {kind} failure")
+
+
+def decode_result(operation: str, file: dict, result: dict) -> dict:
+    if isinstance(result, dict) and "error_kind" in result:
+        kind = result["error_kind"]
+        if (result.get("operation") != operation
+                or result.get("path") != file["path"]
+                or not isinstance(kind, str) or kind not in ERROR_KINDS):
+            raise WorkerError("Malformed worker error result")
+        if kind == "safety":
+            raise SafetyShutdown("Worker reported safety failure")
+        raise WorkerOperationError(kind)
+    return validate_result(operation, file, result)
 
 
 def worker_environment(paths: ProductionPaths) -> dict[str, str]:
@@ -138,6 +162,7 @@ def run_file_worker(
         response = Path(temporary) / "response.json"
         request.write_text(json.dumps({
             "operation": operation,
+            "parent_pid": os.getpid(),
             "config": config,
             "model": model,
             "file": file,
@@ -158,4 +183,12 @@ def run_file_worker(
             result = json.loads(response.read_text(encoding="utf-8"))
         except (OSError, ValueError) as exc:
             raise WorkerError("Worker result unavailable") from exc
-        return validate_result(operation, file, result)
+        safety_check_after_result(config, model, file)
+        return decode_result(operation, file, result)
+
+
+def safety_check_after_result(config: dict, model: dict, file: dict) -> None:
+    try:
+        runtime_check(config, model, file)
+    except Exception as exc:
+        raise SafetyShutdown("Safety changed after worker completion") from exc

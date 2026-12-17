@@ -17,6 +17,7 @@ VALID_STATUSES = {
     "verifying",
     "verified",
     "retrying",
+    "paused",
     "failed",
 }
 

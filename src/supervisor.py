@@ -84,7 +84,10 @@ def stop_worker(
         except ProcessLookupError:
             pass
 
-    process.wait(timeout=TERMINATION_GRACE)
+    try:
+        process.wait(timeout=TERMINATION_GRACE)
+    except subprocess.TimeoutExpired as exc:
+        raise SafetyShutdown("Worker process cleanup timed out") from exc
 
     if process_group_exists(group_id):
         raise SafetyShutdown(
